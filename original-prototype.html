@@ -83,6 +83,16 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px
 .hide{display:none}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .login{min-height:100vh;padding:56px 20px 20px;background:var(--bg)}
 .login h1{font-size:30px;margin:14px 0 4px;color:var(--hd)}
+
+/* Community-first hotfix: hero copy and listing photography. */
+.promo{background:linear-gradient(115deg,#174a40,#21816d);gap:12px;min-height:190px}
+.promo>div:first-child{flex:1;min-width:0}
+.promo h3{font-size:clamp(18px,4.2vw,23px);line-height:1.25;max-width:360px}
+.promo p{max-width:365px;line-height:1.45;margin:9px 0 13px}
+.promo .art{font-size:55px;flex:none;opacity:.85}
+.item-thumb{overflow:hidden;padding:0;background:#e5ebe6}
+.item-thumb .item-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media(max-width:380px){.promo .art{font-size:37px}.promo{padding:15px}.promo h3{font-size:17px}}
 </style>
 </head>
 <body>
@@ -122,6 +132,60 @@ function svg(n,s,w){return '<svg width="'+(s||26)+'" height="'+(s||26)+'" viewBo
 var CATS=[["wrench","Tools"],["book","Books"],["utensils","Kitchen"],["baby","Baby & Kids"],["sofa","Furniture"],["laptop","Electronics"],["ball","Sports"],["leaf","Garden"],["shirt","Clothing"],["sparkles","Party"],["case","Travel"],["medical","Medical Aids"]];
 var CODE="SUNRISE24",KEY="neighbourly_v3";
 var S={user:null,items:[],reqs:[],tab:"home",cat:"All",mode:"All",q:"",seg:"req"};
+
+// Illustrative stock photos: these are not photographs of neighbours' actual items.
+var STOCK_PHOTOS={
+ drill:'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=640&q=75',
+ ladder:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=640&q=75',
+ books:'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=640&q=75',
+ baby:'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=640&q=75',
+ kitchen:'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=640&q=75',
+ sports:'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=640&q=75',
+ speaker:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=640&q=75',
+ travel:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=640&q=75',
+ fashion:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=640&q=75',
+ electronics:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=640&q=75',
+ garden:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=640&q=75',
+ party:'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=640&q=75',
+ fitness:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=640&q=75',
+ home:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=640&q=75',
+ office:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=640&q=75',
+ music:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=640&q=75',
+ games:'https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=640&q=75',
+ vehicle:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=640&q=75',
+ clean:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=640&q=75'
+};
+function itemPhoto(item){
+ var name=String(item.title||'').toLowerCase(),cat=String(item.cat||'').toLowerCase();
+ if(/drill|screwdriver|tool|wrench/.test(name))return STOCK_PHOTOS.drill;
+ if(/ladder/.test(name))return STOCK_PHOTOS.ladder;
+ if(/book|potter|novel/.test(name))return STOCK_PHOTOS.books;
+ if(/stroller|baby|kid/.test(name))return STOCK_PHOTOS.baby;
+ if(/cooker|oven|kettle|mixer|pan/.test(name))return STOCK_PHOTOS.kitchen;
+ if(/badminton|racket|ball|cricket/.test(name))return STOCK_PHOTOS.sports;
+ if(/speaker|sound/.test(name))return STOCK_PHOTOS.speaker;
+ if(/suitcase|bag|tent|camp/.test(name))return STOCK_PHOTOS.travel;
+ if(/chair|table|furniture/.test(name))return STOCK_PHOTOS.home;
+ if(/jacket|clothing|hair/.test(name))return STOCK_PHOTOS.fashion;
+ if(/wheelchair|medical/.test(name))return STOCK_PHOTOS.home;
+ if(/book/.test(cat))return STOCK_PHOTOS.books;
+ if(/sport/.test(cat))return STOCK_PHOTOS.sports;
+ if(/kitchen/.test(cat))return STOCK_PHOTOS.kitchen;
+ if(/party/.test(cat))return STOCK_PHOTOS.party;
+ if(/garden/.test(cat))return STOCK_PHOTOS.garden;
+ if(/travel/.test(cat))return STOCK_PHOTOS.travel;
+ if(/electronic/.test(cat))return STOCK_PHOTOS.electronics;
+ if(/fashion|clothing/.test(cat))return STOCK_PHOTOS.fashion;
+ if(/fitness|gym/.test(cat))return STOCK_PHOTOS.fitness;
+ if(/music/.test(cat))return STOCK_PHOTOS.music;
+ if(/game/.test(cat))return STOCK_PHOTOS.games;
+ if(/vehicle|car/.test(cat))return STOCK_PHOTOS.vehicle;
+ if(/clean/.test(cat))return STOCK_PHOTOS.clean;
+ if(/office/.test(cat))return STOCK_PHOTOS.office;
+ return STOCK_PHOTOS.home;
+}
+function photoHtml(item,extraClass){return '<img class="item-photo '+(extraClass||'')+'" loading="lazy" referrerpolicy="no-referrer" src="'+esc(itemPhoto(item))+'" alt="Illustrative stock photo for '+esc(item.title)+'" onerror="this.style.display=\'none\'">'}
+
 function ci(c){var f=CATS.filter(function(x){return x[1]===c})[0];return f?f[0]:"box"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function $(id){return document.getElementById(id)}
@@ -161,11 +225,10 @@ function qa(i,l,fn,badge,y){return '<button class="q" onclick="'+fn+'">'+(badge?
 function home(){
  var n=pend(),given=S.items.filter(function(i){return i.status==="given"||i.status==="rented"}).length;
  var h=topHome();
- h+='<div class="promo"><div><h3>Got things lying<br>unused?</h3><p>Rent or donate them to neighbours in Sunrise Heights.</p><button class="pbtn" onclick="go(\'post\')">Post Now</button></div><div class="art">🎁</div><span class="tag">COMMUNITY</span></div>';
+ h+='<div class="promo"><div><h3>Why purchase something you need for a few hours when someone in your own community already has it?</h3><p>Borrow, share or rent from your neighbours — no advertisements or sponsored listings.</p><button class="pbtn" onclick="go(\'browse\',\'All\',\'All\')">Explore Items</button></div><div class="art" aria-hidden="true">🏘️</div></div>';
  h+='<div class="qh"><h2>Quick Actions</h2><button class="cus" onclick="openMore()">'+svg("sliders",18)+'Customise</button></div><div class="qg">'
   +qa("bag","Rent","go(\'browse\',\'All\',\'rent\')")+qa("gift","Donate","go(\'browse\',\'All\',\'donate\')","NEW")+qa("camera","Post Item","go(\'post\')")+qa("receipt","My Requests","S.seg=\'req\';go(\'act\')","NEW")
   +qa("wrench","Tools","go(\'browse\',\'Tools\',\'All\')")+qa("book","Books","go(\'browse\',\'Books\',\'All\')")+qa("utensils","Kitchen","go(\'browse\',\'Kitchen\',\'All\')")+qa("plus","View More","openMore()","",1)+'</div>';
- h+='<div class="strip"><span class="ad">AD</span><div style="padding-left:6px"><b>Rent a drill</b><i>for ₹50/day, skip the store</i></div><div style="text-align:right"><i>Demo code</i><br><span class="code">'+CODE+'</span></div></div>';
  h+='<div class="sheet2"><div class="handle"></div><div class="bh">'+svg("bell",28,1.8)+(n?n+(n>1?" Request Updates":" Request Update"):"No new updates")+'</div>';
  h+='<div class="wc"><div class="rb"><h3>Today’s Updates</h3><button class="va" onclick="go(\'act\')">View All'+svg("right",20,2.4)+'</button></div><div class="er">'
   +'<button onclick="S.seg=\'req\';go(\'act\')"><div class="ec">'+svg("user",32)+(n?'<span class="pl">'+n+'</span>':'<span class="pl">+</span>')+'</div>Requests</button>'
@@ -173,20 +236,20 @@ function home(){
   +'<button onclick="go(\'browse\',\'All\',\'donate\')"><div class="ec">'+svg("gift",32)+'</div>Free Stuff</button>'
   +'<button onclick="go(\'browse\',\'Medical Aids\',\'All\')"><div class="ec r">'+svg("alert",34,2)+'</div>Urgent Need</button></div></div>';
  h+='<div class="stats" style="margin-top:14px"><div class="stat"><b>'+avail().length+'</b><span>Available</span></div><div class="stat"><b>'+S.items.filter(function(i){return i.status==="given"}).length+'</b><span>Donated</span></div><div class="stat"><b>'+given*3+' kg</b><span>Waste saved*</span></div></div>';
- h+='<h4>Trending in your society</h4>'+rowsHtml(avail().slice(0,4))+'<div class="mut" style="padding:0 6px">*Estimate: 3 kg of waste avoided per reused item.</div></div>';
+ h+='<h4>Trending in your society</h4><p class="mut" style="padding:0 6px;margin:-5px 0 12px">Photos are illustrative stock images, not actual listed items.</p>'+rowsHtml(avail().slice(0,4))+'<div class="mut" style="padding:0 6px">*Estimate: 3 kg of waste avoided per reused item.</div></div>';
  return h}
 function openMore(){if($("modal"))closeM();var m=document.createElement("div");m.className="modal";m.id="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","All Categories");m.onclick=function(e){if(e.target===m)closeM()};
  m.innerHTML='<div class="md"><div class="handle"></div><h2 style="margin:0 0 16px;font-size:22px;color:var(--hd)">All Categories</h2><div class="qg" style="padding:0;row-gap:18px">'+CATS.map(function(c){return '<button class="q" onclick="closeM();go(\'browse\',\''+c[1]+'\',\'All\')"><div class="qi">'+svg(c[0],30)+'</div><small>'+esc(c[1])+'</small></button>'}).join("")+'</div><div style="height:14px"></div><button class="btn g" onclick="closeM()">Close</button></div>';
  document.body.appendChild(m);document.body.style.overflow="hidden";var first=m.querySelector("button,input");if(first)first.focus()}
 function rowsHtml(list){if(!list.length)return '<div class="card mut">No items found. Be the first to post one!</div>';
- return list.map(function(i){return '<div class="li" role="button" tabindex="0" aria-label="View '+esc(i.title)+'" onclick="openItem('+i.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openItem('+i.id+')}"><div class="th">'+svg(ci(i.cat),26)+'</div><div class="m"><b>'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+' · '+esc(i.flat)+'</div><div class="mut">by '+esc(i.owner)+' · verified</div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div>'}).join("")}
+ return list.map(function(i){return '<div class="li" role="button" tabindex="0" aria-label="View '+esc(i.title)+'" onclick="openItem('+i.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openItem('+i.id+')}"><div class="th item-thumb">'+photoHtml(i)+'</div><div class="m"><b>'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+' · '+esc(i.flat)+'</div><div class="mut">by '+esc(i.owner)+' · verified</div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div>'}).join("")}
 function filt(){return avail().filter(function(i){return(S.cat==="All"||i.cat===S.cat)&&(S.mode==="All"||i.type===S.mode)&&i.title.toLowerCase().indexOf(S.q.toLowerCase())>-1})}
 function browse(){
  var cats=[["All","All"]].concat(CATS.map(function(c){return[c[1],c[1]]}));
  return topPage("Explore")+'<div class="pad"><input aria-label="Search items" placeholder="Search drill, books, stroller…" value="'+esc(S.q)+'" oninput="S.q=this.value;$(\'list\').innerHTML=rowsHtml(filt())"><div class="chips">'+["All","rent","donate"].map(function(m){return '<button class="chip '+(S.mode===m?"on":"")+'" onclick="go(\'browse\',S.cat,\''+m+'\')">'+(m==="All"?"Rent + Donate":m==="rent"?"For Rent":"Free / Donate")+'</button>'}).join("")+'</div><div class="chips">'+cats.map(function(c){return '<button class="chip '+(S.cat===c[0]?"on":"")+'" onclick="go(\'browse\',\''+c[0]+'\',S.mode)">'+esc(c[1])+'</button>'}).join("")+'</div><div id="list">'+rowsHtml(filt())+'</div></div>'}
 function openItem(id){var i=S.items.filter(function(x){return x.id===id})[0];if(!i)return;if($("modal"))closeM();var mine=i.owner===S.user.name,m=document.createElement("div");m.className="modal";m.id="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",i.title);
  m.onclick=function(e){if(e.target===m)closeM()};
- m.innerHTML='<div class="md"><div class="rowb"><div style="display:flex;gap:12px;align-items:center"><div class="th">'+svg(ci(i.cat),26)+'</div><div><b style="font-size:18px">'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+'</div></div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div><p>'+esc(i.desc||"")+'</p><div class="li" style="cursor:default;background:var(--tile)"><div class="avt" style="width:38px;height:38px;font-size:14px">'+esc(inits(i.owner))+'</div><div class="m"><b>'+esc(i.owner)+'</b><div class="mut">Verified resident · '+esc(i.flat)+'</div></div></div>'+(mine?'<p class="mut">This is your listing.</p>':'<label for="msg">Message to owner (optional)</label><input id="msg" placeholder="When can I pick it up?">'+(i.type==="rent"?'<label for="days">Days needed</label><input id="days" type="number" min="1" step="1" value="1" oninput="this.setCustomValidity(&quot;&quot;)">':'')+'<button class="btn y" onclick="request('+i.id+')">'+(i.type==="rent"?"Request to Rent":"Request this Item")+'</button>')+'<button class="btn g" style="margin-top:8px" onclick="closeM()">Close</button></div>';
+ m.innerHTML='<div class="md"><div class="rowb"><div style="display:flex;gap:12px;align-items:center"><div class="th item-thumb">'+photoHtml(i)+'</div><div><b style="font-size:18px">'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+'</div></div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div><p>'+esc(i.desc||"")+'</p><div class="li" style="cursor:default;background:var(--tile)"><div class="avt" style="width:38px;height:38px;font-size:14px">'+esc(inits(i.owner))+'</div><div class="m"><b>'+esc(i.owner)+'</b><div class="mut">Verified resident · '+esc(i.flat)+'</div></div></div>'+(mine?'<p class="mut">This is your listing.</p>':'<label for="msg">Message to owner (optional)</label><input id="msg" placeholder="When can I pick it up?">'+(i.type==="rent"?'<label for="days">Days needed</label><input id="days" type="number" min="1" step="1" value="1" oninput="this.setCustomValidity(&quot;&quot;)">':'')+'<button class="btn y" onclick="request('+i.id+')">'+(i.type==="rent"?"Request to Rent":"Request this Item")+'</button>')+'<button class="btn g" style="margin-top:8px" onclick="closeM()">Close</button></div>';
  document.body.appendChild(m);document.body.style.overflow="hidden";var first=m.querySelector("button,input");if(first)first.focus()}
 function closeM(){var m=$("modal");if(m){m.remove();document.body.style.overflow=""}}
 function request(id){var i=S.items.filter(function(x){return x.id===id})[0];if(!i)return;var daysInput=$("days"),d=daysInput?Number(daysInput.value):0;if(daysInput&&(!Number.isInteger(d)||d<1)){daysInput.setCustomValidity("Enter at least 1 day.");daysInput.reportValidity();return}var m=$("msg")?$("msg").value:"";S.reqs.push({id:Date.now(),item:id,days:d,msg:m,status:"pending"});save();closeM();S.seg="req";go("act")}
