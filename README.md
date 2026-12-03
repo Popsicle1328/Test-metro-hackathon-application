@@ -1,4 +1,4 @@
-# SocietyShare — Share More, Own Less
+# Neighbourly — Share More, Own Less
 
 A GitHub-ready, responsive community lending and rental application developed from the supplied Neighbourly HTML prototype. It connects residents to lend, borrow, and rent items in 18 categories without ads or sponsored placements.
 
@@ -36,9 +36,9 @@ To disable seeded listings locally set `SEED_DEMO=false`. To activate Gemini set
 ```bash
 git init
 git add .
-git commit -m "Build SocietyShare community sharing application"
+git commit -m "Build Neighbourly community sharing application"
 git branch -M main
-gh repo create societyshare --public --source=. --remote=origin --push
+gh repo create Neighbourly --public --source=. --remote=origin --push
 ```
 
 The final command requires GitHub CLI (`gh`) installed and authenticated. Alternatively create an empty repository on GitHub, then `git remote add origin <your-repo-url>` and `git push -u origin main`.
@@ -53,12 +53,12 @@ The final command requires GitHub CLI (`gh`) installed and authenticated. Altern
 4. Build/deploy from the root of this repository:
 
 ```bash
-gcloud run deploy societyshare \
+gcloud run deploy Neighbourly \
   --source . \
   --region asia-south1 \
   --allow-unauthenticated \
   --set-env-vars APP_ENV=production,SEED_DEMO=false,SOCIETY_NAME='Sunrise Heights' \
-  --set-secrets SECRET_KEY=societyshare-secret:latest,SOCIETY_INVITE_CODE=societyshare-invite:latest,DATABASE_URL=societyshare-db-url:latest,GEMINI_API_KEY=societyshare-gemini:latest
+  --set-secrets SECRET_KEY=Neighbourly-secret:latest,SOCIETY_INVITE_CODE=Neighbourly-invite:latest,DATABASE_URL=Neighbourly-db-url:latest,GEMINI_API_KEY=Neighbourly-gemini:latest
 ```
 
 Remove the `GEMINI_API_KEY` secret binding if you have not created one. `--allow-unauthenticated` permits the public login page; protected APIs still require authentication. For a public deployment, review production security and compliance before issuing an invitation code.
