@@ -1,0 +1,1 @@
+"""SocietyShare application."""

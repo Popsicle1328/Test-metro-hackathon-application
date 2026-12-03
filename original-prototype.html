@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neighbourly – Rent & Donate in your Society</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#e4dfd6;--card:#fff;--ink:#1c2b2d;--hd:#1d3436;--mut:#6f7776;--tile:#f6f6f4;--bd:#d8d3ca;--blue:#1a6fe0;--yel:#ffd800;--red:#e0302b;--ok:#15803d;--pend:#c2710c;--sheet:#ece8e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--card:#24282c;--ink:#e9eeee;--hd:#e9eeee;--mut:#9aa4a4;--tile:#2b3035;--bd:#343a40;--blue:#6aa8ff;--yel:#ffd800;--ok:#4ade80;--pend:#fbbf24;--sheet:#1f2326;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+svg{display:block}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tt{flex:1;min-width:0}.tt b{display:flex;align-items:center;gap:4px;font-size:19px;font-weight:600;color:var(--hd)}.tt span{font-size:13px;color:var(--ink);opacity:.85}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;background:none;border:0;padding:0;flex:none;border-radius:12px}.ib:hover,.cus:hover{background:var(--tile)}.back{width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;margin-left:-8px}
+.avt{width:40px;height:40px;border-radius:50%;background:#a39a58;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;border:0;padding:0;font-family:inherit}
+.pt{font-size:22px;font-weight:700;color:var(--hd);flex:1;min-width:0}
+.pad{padding:0 14px}
+.promo{margin:8px 14px 0;border-radius:20px;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;min-height:150px;background:linear-gradient(120deg,#6b0f2c,#c2185b 60%,#e6477f);overflow:hidden;position:relative}
+.promo h3{margin:0 0 6px;font-size:22px;line-height:1.15;font-weight:700}.promo p{margin:0 0 12px;font-size:13px;opacity:.95;max-width:210px}
+.promo .art{font-size:78px;line-height:1;transform:rotate(-8deg)}
+.pbtn{background:#111;color:#fff;border:0;border-radius:99px;padding:8px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tag{position:absolute;right:10px;bottom:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px}
+.qh{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 10px}
+.qh h2{margin:0;font-size:22px;font-weight:600;color:var(--hd)}
+.cus{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;font-weight:500;background:none;border:0;cursor:pointer;font-family:inherit}
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:0 12px;text-align:center}
+.q{background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;position:relative}
+.qi{width:68px;height:68px;border-radius:20px;background:var(--card);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;position:relative}
+.qi.y{background:var(--yel);border-color:var(--yel);color:#111}
+.q small{font-size:13px;font-weight:500;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:7px;z-index:1}
+.strip{margin:18px 0 0;background:#fbf1e3;color:#222;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;position:relative}
+.strip b{font-size:18px;display:block;line-height:1.15}.strip i{font-style:normal;font-size:12px}
+.code{border:1px solid #bbb;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px;background:#fff}
+.strip .ad{position:absolute;left:6px;top:2px;font-size:10px}
+.sheet2{margin-top:18px;background:var(--sheet);border-radius:28px 28px 0 0;padding:10px 14px 24px;min-height:360px}
+.handle{width:64px;height:5px;border-radius:5px;background:var(--bd);margin:0 auto 14px}
+.bh{display:flex;gap:10px;align-items:center;font-size:24px;font-weight:600;color:var(--hd);padding:0 8px 14px}
+.wc{background:var(--card);border-radius:24px;padding:18px 16px}
+.wc .rb{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.wc h3{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
+.va{color:var(--blue);font-weight:700;font-size:17px;background:none;border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:2px}
+.er{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px}
+.er button{background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500}
+.ec{width:68px;height:68px;border-radius:50%;background:#e3f2fb;color:#2a7ab5;display:flex;align-items:center;justify-content:center;position:relative}
+.ec.r{background:var(--card);border:2px solid var(--bd);color:var(--red)}
+.pl{position:absolute;right:-4px;top:-2px;min-width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--card)}
+h4{margin:20px 6px 10px;font-size:18px;font-weight:700;color:var(--hd)}
+.li{background:var(--card);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:10px;cursor:pointer;border:1px solid transparent}
+.th{width:54px;height:54px;border-radius:16px;background:var(--tile);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.m{flex:1;min-width:0}.m b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mut{color:var(--mut);font-size:12.5px}
+.pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.rent{background:#e6efff;color:#1a56b8}.don{background:#fff1c2;color:#8a5a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .rent{background:#1d2c4a;color:#8db8ff}:root:not([data-theme="light"]) .don{background:#4a3a0e;color:#ffd35c}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.stat{text-align:center;background:var(--card);border-radius:16px;padding:12px 4px}.stat b{display:block;font-size:20px;font-weight:700}.stat span{font-size:11.5px;color:var(--mut)}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 12px}
+label{font-size:13px;color:var(--mut);font-weight:600}
+.btn{font:inherit;border:0;border-radius:14px;padding:14px 16px;background:#111;color:#fff;font-weight:600;cursor:pointer;width:100%;font-size:15px}
+.btn.y{background:var(--yel);color:#111}.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--bd)}.btn.sm{width:auto;padding:8px 12px;font-size:12.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.chip.on{background:#111;color:#fff;border-color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.on{background:var(--yel);color:#111;border-color:var(--yel)}}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px;border:1px solid var(--bd)}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:10px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}.seg button.on{background:#111;color:#fff}
+.card{background:var(--card);border-radius:18px;padding:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);z-index:4;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nv{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.nv button{background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;cursor:pointer}
+.nv button.on{color:var(--ink);font-weight:700}
+.ring{width:48px;height:48px;border-radius:50%;border:3px solid #b9e6d1;border-right-color:#a9d4ee;display:flex;align-items:center;justify-content:center;color:#5a6b78;position:relative;margin-top:-4px}
+.rd{position:absolute;right:-2px;top:-4px;width:14px;height:14px;border-radius:50%;background:#f43f5e;border:2px solid var(--card)}
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.md{background:var(--card);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px;max-height:90vh;overflow:auto}
+.rowb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{font-size:12.5px;font-weight:600;margin-top:4px}.ok{color:var(--ok)}.pend{color:var(--pend)}
+.hide{display:none}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.login{min-height:100vh;padding:56px 20px 20px;background:var(--bg)}
+.login h1{font-size:30px;margin:14px 0 4px;color:var(--hd)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var P={
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 11h6M9 14h3"/>',
+down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 18-6-6 6-6"/>',
+bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+utensils:'<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
+baby:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M6 19v2M18 19v2"/>',
+laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+ball:'<circle cx="12" cy="12" r="10"/><path d="M5 5c4 3 4 11 0 14M19 5c-4 3-4 11 0 14M2 12h20"/>',
+leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.5 6-7"/>',
+shirt:'<path d="M20.4 6.3 16 3c-1 1.3-2.4 2-4 2s-3-.7-4-2L3.6 6.3a1 1 0 0 0-.3 1.3l1.7 3a1 1 0 0 0 1.2.4L8 10.5V21h8V10.5l1.8.5a1 1 0 0 0 1.2-.4l1.7-3a1 1 0 0 0-.3-1.3z"/>',
+sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>',
+case:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+medical:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>',
+list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+fav:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>'};
+function svg(n,s,w){return '<svg width="'+(s||26)+'" height="'+(s||26)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||P.box)+'</svg>'}
+var CATS=[["wrench","Tools"],["book","Books"],["utensils","Kitchen"],["baby","Baby & Kids"],["sofa","Furniture"],["laptop","Electronics"],["ball","Sports"],["leaf","Garden"],["shirt","Clothing"],["sparkles","Party"],["case","Travel"],["medical","Medical Aids"]];
+var CODE="SUNRISE24",KEY="neighbourly_v3";
+var S={user:null,items:[],reqs:[],tab:"home",cat:"All",mode:"All",q:"",seg:"req"};
+function ci(c){var f=CATS.filter(function(x){return x[1]===c})[0];return f?f[0]:"box"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function inits(n){var p=n.trim().split(/\s+/);return((p[0]||"?").charAt(0)+(p[1]?p[1].charAt(0):"")).toUpperCase()}
+function seed(){return[
+{id:1,title:"Bosch Drill Machine",cat:"Tools",type:"rent",price:50,desc:"With 10 bits. Please return clean.",owner:"Rohan Mehta",flat:"A-304",status:"available"},
+{id:2,title:"Aluminium Ladder (6 ft)",cat:"Tools",type:"rent",price:80,desc:"Foldable, very sturdy.",owner:"Priya Nair",flat:"B-102",status:"available"},
+{id:3,title:"Harry Potter Box Set",cat:"Books",type:"donate",price:0,desc:"All 7 books, good condition.",owner:"Anita Shah",flat:"C-801",status:"available"},
+{id:4,title:"Baby Stroller",cat:"Baby & Kids",type:"donate",price:0,desc:"Outgrown, works perfectly.",owner:"Karan Joshi",flat:"A-1203",status:"available"},
+{id:5,title:"Pressure Cooker 7L",cat:"Kitchen",type:"rent",price:30,desc:"Great for parties and big batches.",owner:"Sneha Iyer",flat:"D-206",status:"available"},
+{id:6,title:"Badminton Racket Pair",cat:"Sports",type:"rent",price:20,desc:"2 rackets + 3 shuttles.",owner:"Vikram Rao",flat:"B-905",status:"available"},
+{id:7,title:"Party Speaker (JBL)",cat:"Party",type:"rent",price:150,desc:"Bluetooth, 12 hr battery.",owner:"Aditi Kulkarni",flat:"C-404",status:"available"},
+{id:8,title:"Wheelchair",cat:"Medical Aids",type:"donate",price:0,desc:"Free for anyone who needs it.",owner:"Mr. Deshmukh",flat:"A-101",status:"available"},
+{id:9,title:"Cabin Suitcase",cat:"Travel",type:"rent",price:60,desc:"Wheeled, TSA lock.",owner:"Neha Gupta",flat:"D-1102",status:"available"},
+{id:10,title:"Kids Winter Jackets",cat:"Clothing",type:"donate",price:0,desc:"Ages 5-7, 3 pieces.",owner:"Farah Khan",flat:"B-607",status:"available"}]}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object"){S.user=d.user||null;S.items=Array.isArray(d.items)?d.items:seed();S.reqs=Array.isArray(d.reqs)?d.reqs:[];return}}catch(e){}S.items=seed();S.reqs=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({user:S.user,items:S.items,reqs:S.reqs}))}catch(e){}}
+var routeDepth=0;function routeState(){return{neighbourly:true,tab:S.tab,cat:S.cat,mode:S.mode,q:S.q,seg:S.seg}}function go(t,c,m){var nt=c===undefined?S.cat:c,nm=m===undefined?S.mode:m,changed=t!==S.tab||nt!==S.cat||nm!==S.mode;S.tab=t;S.cat=nt;S.mode=nm;if(changed&&S.user){try{history.pushState(routeState(),"");routeDepth++}catch(e){}}render();window.scrollTo({top:0,behavior:"smooth"})}function back(){if(routeDepth>0){history.back();return}if(S.tab!=="home")go("home","All","All");else go("browse","All","All")}window.addEventListener("popstate",function(e){if(S.user&&e.state&&e.state.neighbourly){routeDepth=Math.max(0,routeDepth-1);S.tab=e.state.tab||"home";S.cat=e.state.cat||"All";S.mode=e.state.mode||"All";S.q=e.state.q||"";S.seg=e.state.seg||"req";render();window.scrollTo(0,0)}});
+function avail(){return S.items.filter(function(i){return i.status==="available"})}
+function pend(){return S.reqs.filter(function(r){return r.status==="pending"}).length}
+function render(){
+ var a=$("app");
+ if(!S.user){a.innerHTML=loginView();return}
+ a.innerHTML=({home:home,browse:browse,post:postView,act:activity,me:profile})[S.tab]()+nav();
+}
+function loginView(){return '<div class="login"><div class="logo" style="width:64px;height:64px;color:#c2185b">'+svg("fav",34)+'</div><h1>Neighbourly</h1><div class="mut" style="font-size:15px;margin-bottom:20px">Rent or donate things within your society. Verified neighbours only.</div><div class="card"><label for="n">Your name</label><input id="n" autocomplete="name" placeholder="e.g. Yash Sharma"><label for="f">Flat number</label><input id="f" autocomplete="address-line2" placeholder="e.g. Tower B 1103"><label for="c">Society invite code</label><input id="c" autocomplete="off" placeholder="Demo code: '+CODE+'"><button class="btn y" onclick="login()">Verify &amp; Join</button><p id="err" class="mut"></p></div></div>'}
+function login(){var n=$("n").value.trim(),f=$("f").value.trim(),c=$("c").value.trim().toUpperCase();
+ if(!n||!f){$("err").textContent="Please enter name and flat number.";return}
+ if(c!==CODE){$("err").textContent="Invalid invite code. Ask your society committee.";return}
+ S.user={name:n,flat:f};S.tab="home";S.cat="All";S.mode="All";S.q="";S.seg="req";routeDepth=0;try{history.replaceState(routeState(),"")}catch(e){}save();render()}
+function logout(){S.user=null;routeDepth=0;try{history.replaceState(null,"")}catch(e){}save();render()}
+function topHome(){return '<div class="top"><div class="logo" style="color:#c2185b">'+svg("fav",26)+'</div><div class="tt"><b>'+esc(S.user.flat)+svg("down",18,2.2)+'</b><span>Sunrise Heights</span></div><button class="ib" aria-label="Search items" title="Search items" onclick="go(\'browse\',\'All\',\'All\')">'+svg("search",28)+'</button><button class="ib" aria-label="Open activity" title="Activity" onclick="go(\'act\')">'+svg("chat",28)+'</button><button class="avt" aria-label="Open profile" title="Profile" onclick="go(\'me\')">'+esc(inits(S.user.name))+'</button></div>'}
+function topPage(t){return '<div class="top"><button class="back" onclick="back()" aria-label="Go back" title="Go back">'+svg("left",23,2)+'</button><div class="pt">'+t+'</div><button class="ib" aria-label="Open activity" title="Activity" onclick="go(\'act\')">'+svg("chat",26)+'</button><button class="avt" aria-label="Open profile" title="Profile" onclick="go(\'me\')">'+esc(inits(S.user.name))+'</button></div>'}
+function nav(){function b(t,i,l){return '<button class="'+(S.tab===t?"on":"")+'" onclick="go(\''+t+'\',\'All\',\'All\')">'+svg(i,28,S.tab===t?2.1:1.6)+l+'</button>'}
+ return '<nav><div class="nv">'+b("home","home","Home")+b("browse","search","Explore")+'<button class="'+(S.tab==="post"?"on":"")+'" onclick="go(\'post\')"><div class="ring">'+svg("users",26)+(pend()?'<span class="rd"></span>':'')+'</div>Share</button>'+b("act","list","Activity")+b("me","user","Profile")+'</div></nav>'}
+function qa(i,l,fn,badge,y){return '<button class="q" onclick="'+fn+'">'+(badge?'<span class="nb">'+badge+'</span>':'')+'<div class="qi '+(y?"y":"")+'">'+svg(i,30)+'</div><small>'+l+'</small></button>'}
+function home(){
+ var n=pend(),given=S.items.filter(function(i){return i.status==="given"||i.status==="rented"}).length;
+ var h=topHome();
+ h+='<div class="promo"><div><h3>Got things lying<br>unused?</h3><p>Rent or donate them to neighbours in Sunrise Heights.</p><button class="pbtn" onclick="go(\'post\')">Post Now</button></div><div class="art">🎁</div><span class="tag">COMMUNITY</span></div>';
+ h+='<div class="qh"><h2>Quick Actions</h2><button class="cus" onclick="openMore()">'+svg("sliders",18)+'Customise</button></div><div class="qg">'
+  +qa("bag","Rent","go(\'browse\',\'All\',\'rent\')")+qa("gift","Donate","go(\'browse\',\'All\',\'donate\')","NEW")+qa("camera","Post Item","go(\'post\')")+qa("receipt","My Requests","S.seg=\'req\';go(\'act\')","NEW")
+  +qa("wrench","Tools","go(\'browse\',\'Tools\',\'All\')")+qa("book","Books","go(\'browse\',\'Books\',\'All\')")+qa("utensils","Kitchen","go(\'browse\',\'Kitchen\',\'All\')")+qa("plus","View More","openMore()","",1)+'</div>';
+ h+='<div class="strip"><span class="ad">AD</span><div style="padding-left:6px"><b>Rent a drill</b><i>for ₹50/day, skip the store</i></div><div style="text-align:right"><i>Demo code</i><br><span class="code">'+CODE+'</span></div></div>';
+ h+='<div class="sheet2"><div class="handle"></div><div class="bh">'+svg("bell",28,1.8)+(n?n+(n>1?" Request Updates":" Request Update"):"No new updates")+'</div>';
+ h+='<div class="wc"><div class="rb"><h3>Today’s Updates</h3><button class="va" onclick="go(\'act\')">View All'+svg("right",20,2.4)+'</button></div><div class="er">'
+  +'<button onclick="S.seg=\'req\';go(\'act\')"><div class="ec">'+svg("user",32)+(n?'<span class="pl">'+n+'</span>':'<span class="pl">+</span>')+'</div>Requests</button>'
+  +'<button onclick="S.seg=\'lst\';go(\'act\')"><div class="ec">'+svg("box",32)+'<span class="pl">+</span></div>My Listings</button>'
+  +'<button onclick="go(\'browse\',\'All\',\'donate\')"><div class="ec">'+svg("gift",32)+'</div>Free Stuff</button>'
+  +'<button onclick="go(\'browse\',\'Medical Aids\',\'All\')"><div class="ec r">'+svg("alert",34,2)+'</div>Urgent Need</button></div></div>';
+ h+='<div class="stats" style="margin-top:14px"><div class="stat"><b>'+avail().length+'</b><span>Available</span></div><div class="stat"><b>'+S.items.filter(function(i){return i.status==="given"}).length+'</b><span>Donated</span></div><div class="stat"><b>'+given*3+' kg</b><span>Waste saved*</span></div></div>';
+ h+='<h4>Trending in your society</h4>'+rowsHtml(avail().slice(0,4))+'<div class="mut" style="padding:0 6px">*Estimate: 3 kg of waste avoided per reused item.</div></div>';
+ return h}
+function openMore(){if($("modal"))closeM();var m=document.createElement("div");m.className="modal";m.id="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","All Categories");m.onclick=function(e){if(e.target===m)closeM()};
+ m.innerHTML='<div class="md"><div class="handle"></div><h2 style="margin:0 0 16px;font-size:22px;color:var(--hd)">All Categories</h2><div class="qg" style="padding:0;row-gap:18px">'+CATS.map(function(c){return '<button class="q" onclick="closeM();go(\'browse\',\''+c[1]+'\',\'All\')"><div class="qi">'+svg(c[0],30)+'</div><small>'+esc(c[1])+'</small></button>'}).join("")+'</div><div style="height:14px"></div><button class="btn g" onclick="closeM()">Close</button></div>';
+ document.body.appendChild(m);document.body.style.overflow="hidden";var first=m.querySelector("button,input");if(first)first.focus()}
+function rowsHtml(list){if(!list.length)return '<div class="card mut">No items found. Be the first to post one!</div>';
+ return list.map(function(i){return '<div class="li" role="button" tabindex="0" aria-label="View '+esc(i.title)+'" onclick="openItem('+i.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openItem('+i.id+')}"><div class="th">'+svg(ci(i.cat),26)+'</div><div class="m"><b>'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+' · '+esc(i.flat)+'</div><div class="mut">by '+esc(i.owner)+' · verified</div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div>'}).join("")}
+function filt(){return avail().filter(function(i){return(S.cat==="All"||i.cat===S.cat)&&(S.mode==="All"||i.type===S.mode)&&i.title.toLowerCase().indexOf(S.q.toLowerCase())>-1})}
+function browse(){
+ var cats=[["All","All"]].concat(CATS.map(function(c){return[c[1],c[1]]}));
+ return topPage("Explore")+'<div class="pad"><input aria-label="Search items" placeholder="Search drill, books, stroller…" value="'+esc(S.q)+'" oninput="S.q=this.value;$(\'list\').innerHTML=rowsHtml(filt())"><div class="chips">'+["All","rent","donate"].map(function(m){return '<button class="chip '+(S.mode===m?"on":"")+'" onclick="go(\'browse\',S.cat,\''+m+'\')">'+(m==="All"?"Rent + Donate":m==="rent"?"For Rent":"Free / Donate")+'</button>'}).join("")+'</div><div class="chips">'+cats.map(function(c){return '<button class="chip '+(S.cat===c[0]?"on":"")+'" onclick="go(\'browse\',\''+c[0]+'\',S.mode)">'+esc(c[1])+'</button>'}).join("")+'</div><div id="list">'+rowsHtml(filt())+'</div></div>'}
+function openItem(id){var i=S.items.filter(function(x){return x.id===id})[0];if(!i)return;if($("modal"))closeM();var mine=i.owner===S.user.name,m=document.createElement("div");m.className="modal";m.id="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",i.title);
+ m.onclick=function(e){if(e.target===m)closeM()};
+ m.innerHTML='<div class="md"><div class="rowb"><div style="display:flex;gap:12px;align-items:center"><div class="th">'+svg(ci(i.cat),26)+'</div><div><b style="font-size:18px">'+esc(i.title)+'</b><div class="mut">'+esc(i.cat)+'</div></div></div><span class="pill '+(i.type==="rent"?"rent":"don")+'">'+(i.type==="rent"?"₹"+i.price+"/day":"FREE")+'</span></div><p>'+esc(i.desc||"")+'</p><div class="li" style="cursor:default;background:var(--tile)"><div class="avt" style="width:38px;height:38px;font-size:14px">'+esc(inits(i.owner))+'</div><div class="m"><b>'+esc(i.owner)+'</b><div class="mut">Verified resident · '+esc(i.flat)+'</div></div></div>'+(mine?'<p class="mut">This is your listing.</p>':'<label for="msg">Message to owner (optional)</label><input id="msg" placeholder="When can I pick it up?">'+(i.type==="rent"?'<label for="days">Days needed</label><input id="days" type="number" min="1" step="1" value="1" oninput="this.setCustomValidity(&quot;&quot;)">':'')+'<button class="btn y" onclick="request('+i.id+')">'+(i.type==="rent"?"Request to Rent":"Request this Item")+'</button>')+'<button class="btn g" style="margin-top:8px" onclick="closeM()">Close</button></div>';
+ document.body.appendChild(m);document.body.style.overflow="hidden";var first=m.querySelector("button,input");if(first)first.focus()}
+function closeM(){var m=$("modal");if(m){m.remove();document.body.style.overflow=""}}
+function request(id){var i=S.items.filter(function(x){return x.id===id})[0];if(!i)return;var daysInput=$("days"),d=daysInput?Number(daysInput.value):0;if(daysInput&&(!Number.isInteger(d)||d<1)){daysInput.setCustomValidity("Enter at least 1 day.");daysInput.reportValidity();return}var m=$("msg")?$("msg").value:"";S.reqs.push({id:Date.now(),item:id,days:d,msg:m,status:"pending"});save();closeM();S.seg="req";go("act")}
+function postView(){return topPage("Post an item")+'<div class="pad"><div class="card"><label for="t">Item name</label><input id="t" oninput="this.setCustomValidity(&quot;&quot;)" placeholder="e.g. Hair dryer"><label for="cat">Category</label><select id="cat">'+CATS.map(function(c){return '<option>'+esc(c[1])+'</option>'}).join("")+'</select><label for="ty">Type</label><select id="ty" onchange="$(\'pr\').classList.toggle(\'hide\',this.value===\'donate\')"><option value="rent">Rent</option><option value="donate">Donate (free)</option></select><div id="pr"><label for="p">Rent per day (₹)</label><input id="p" type="number" min="0" step="1" value="50" oninput="this.setCustomValidity(&quot;&quot;)"></div><label for="d">Description</label><textarea id="d" rows="3" placeholder="Condition, accessories, pickup time"></textarea><button class="btn y" onclick="post()">Publish to society</button></div></div>'}
+function post(){var t=$("t").value.trim();if(!t){$("t").setCustomValidity("Please enter an item name.");$("t").reportValidity();return}
+ var ty=$("ty").value,price=ty==="rent"?Number($("p").value):0;if(ty==="rent"&&(!Number.isFinite(price)||price<0)){$("p").setCustomValidity("Enter a daily rent amount of ₹0 or more.");$("p").reportValidity();return}S.items.unshift({id:Date.now(),title:t,cat:$("cat").value,type:ty,price:price,desc:$("d").value,owner:S.user.name,flat:S.user.flat,status:"available"});save();go("browse","All","All")}
+function activity(){
+ var mine=S.items.filter(function(i){return i.owner===S.user.name}),h;
+ var seg='<div class="seg"><button class="'+(S.seg==="req"?"on":"")+'" onclick="S.seg=\'req\';render()">My requests</button><button class="'+(S.seg==="lst"?"on":"")+'" onclick="S.seg=\'lst\';render()">My listings</button></div>';
+ if(S.seg==="req"){h=S.reqs.length?S.reqs.map(function(r){var i=S.items.filter(function(x){return x.id===r.item})[0];if(!i)return"";return '<div class="li" style="cursor:default"><div class="th">'+svg(ci(i.cat),26)+'</div><div class="m"><b>'+esc(i.title)+'</b><div class="mut">'+esc(i.owner)+' · '+esc(i.flat)+(r.days?' · '+r.days+'d · ₹'+r.days*i.price:'')+'</div><div class="st '+(r.status==="approved"?"ok":"pend")+'">'+(r.status==="approved"?"Approved · collect from "+esc(i.flat):"Waiting for owner")+'</div></div>'+(r.status==="pending"?'<button class="btn y sm" onclick="approve('+r.id+')">Demo: approve</button>':'')+'</div>'}).join(""):'<div class="card mut">No requests yet. Explore items and send a request.</div>'}
+ else{h=mine.length?mine.map(function(i){return '<div class="li" style="cursor:default"><div class="th">'+svg(ci(i.cat),26)+'</div><div class="m"><b>'+esc(i.title)+'</b><div class="mut">'+(i.type==="rent"?"₹"+i.price+"/day":"Donation")+' · '+i.status+'</div></div><div style="display:flex;gap:6px;flex-direction:column">'+(i.status==="available"?'<button class="btn y sm" onclick="mark('+i.id+')">Mark '+(i.type==="rent"?"rented":"given")+'</button>':'')+'<button class="btn g sm" onclick="del('+i.id+')">Delete</button></div></div>'}).join(""):'<div class="card mut">You haven’t posted anything yet. Tap Share to list an item.</div>'}
+ return topPage("Activity")+'<div class="pad">'+seg+h+'</div>'}
+function profile(){return topPage("Profile")+'<div class="pad"><div class="card" style="text-align:center"><div class="avt" style="width:72px;height:72px;margin:0 auto 10px;font-size:26px">'+esc(inits(S.user.name))+'</div><b style="font-size:18px">'+esc(S.user.name)+'</b><div class="mut">'+esc(S.user.flat)+' · Sunrise Heights · Verified</div></div><div style="height:12px"></div><button class="btn g" onclick="logout()">Logout</button><div style="height:8px"></div><button class="btn g" onclick="reset()">Reset demo data</button></div>'}
+function approve(id){S.reqs.forEach(function(r){if(r.id===id)r.status="approved"});save();render()}
+function mark(id){S.items.forEach(function(i){if(i.id===id)i.status=i.type==="rent"?"rented":"given"});save();render()}
+function del(id){S.items=S.items.filter(function(i){return i.id!==id});save();render()}
+function reset(){if(confirm("Clear all demo data?")){try{localStorage.removeItem(KEY)}catch(e){}S={user:null,items:seed(),reqs:[],tab:"home",cat:"All",mode:"All",q:"",seg:"req"};render()}}
+load();if(S.user){if(!Array.isArray(S.items))S.items=seed();if(!Array.isArray(S.reqs))S.reqs=[];try{history.replaceState(routeState(),"")}catch(e){}}render();document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("modal"))closeM()});
+</script>
+</body>
+</html>
